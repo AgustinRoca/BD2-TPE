@@ -117,7 +117,7 @@ class RedisTest(unittest.TestCase):
                 '-rp', 'port',
                 '-rd', '0'
             ])
-        self.assertRegexpMatches(mock_stderr.getvalue(), r"error.*invalid int value")
+        self.assertRegex(mock_stderr.getvalue(), r"error.*invalid int value")
 
     @patch('sys.stderr', new_callable=StringIO)
     def test_redis_config_invalid_database_type(self, mock_stderr):
@@ -128,7 +128,7 @@ class RedisTest(unittest.TestCase):
                 '-rp', '0',
                 '-rd', 'database'
             ])
-        self.assertRegexpMatches(mock_stderr.getvalue(), r"error.*invalid int value")
+        self.assertRegex(mock_stderr.getvalue(), r"error.*invalid int value")
 
     def test_redis_config_port_too_small(self):
         with self.assertRaises(ValueError):
@@ -187,16 +187,16 @@ class ArgsTest(unittest.TestCase):
     def test_invalid_query(self, mock_stderr):
         with self.assertRaises(SystemExit):
             args_utils.parse_args(['-q', 'a'])
-        self.assertRegexpMatches(mock_stderr.getvalue(), r"error.*invalid int value")
+        self.assertRegex(mock_stderr.getvalue(), r"error.*invalid int value")
 
     @patch('sys.stderr', new_callable=StringIO)
     def test_no_args(self, mock_stderr):
         with self.assertRaises(SystemExit):
             args_utils.parse_args([])
-        self.assertRegexpMatches(mock_stderr.getvalue(), r"error.*argument.*required")
+        self.assertRegex(mock_stderr.getvalue(), r"error.*argument.*required")
 
     @patch('sys.stderr', new_callable=StringIO)
     def test_generate_query_args(self, mock_stderr):
         with self.assertRaises(SystemExit):
             args_utils.parse_args(['-g', '-q', '1'])
-        self.assertRegexpMatches(mock_stderr.getvalue(), r"error.*argument.*not allowed")
+        self.assertRegex(mock_stderr.getvalue(), r"error.*argument.*not allowed")
