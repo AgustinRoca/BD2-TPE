@@ -3,15 +3,15 @@ from faker_commerce import Provider
 import argparse
 
 # Some constants
-FILENAME_USERS = "../data/users.csv"
-FILENAME_PRODUCTS = "../data/products.csv"
+FILENAME_USERS = "./data/users.csv"
+FILENAME_PRODUCTS = "./data/products.csv"
 
 
 # GENERATION
 
 def generate_users(user_amount, fake):
     users = []
-    portion = int(user_amount / 10)
+    portion = max(1, int(user_amount / 10))
     counter = 1
     for i in range(1, user_amount + 1):
         if i % portion == 0:
@@ -23,7 +23,7 @@ def generate_users(user_amount, fake):
 
 def generate_products(product_amount, fake):
     products = []
-    portion = int(product_amount / 10)
+    portion = max(1, int(product_amount / 10))
     counter = 1
     for i in range(1, product_amount + 1):
         if i % portion == 0:
