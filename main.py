@@ -211,7 +211,10 @@ def main():
     # Tests
     carts = read_carts(FILENAME)
 
-    if args.query == 1:
+    if args.generate:
+        print("Inserting data")
+        insert_synchronic_data(carts, postgres_config, redis_config)
+    elif args.query == 1:
         print("Running STRESS EN 1 THREAD")
         run_mono_stress_insertions(carts, postgres_config, redis_config)
     elif args.query == 2:
