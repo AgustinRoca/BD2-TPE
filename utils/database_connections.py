@@ -26,7 +26,7 @@ class PostgresConnection:
         cur = self.con.cursor()
 
         if id is None:
-            cur.execute("INSERT INTO users (full_name) VALUES (%s);", full_name)
+            cur.execute("INSERT INTO users (full_name) VALUES (%s);", (full_name,))
         else:
             cur.execute("INSERT INTO users (id, full_name) VALUES (%s, %s);", (id, full_name))
 
