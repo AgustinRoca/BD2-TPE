@@ -1,5 +1,5 @@
-psycopg2
-redis
-faker
+faker==33.1.0
 faker-commerce==1.0.3
-numpy
+numpy==2.2.1
+psycopg2-binary==2.9.10
+redis==5.2.1
