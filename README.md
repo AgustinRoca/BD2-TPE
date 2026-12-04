@@ -169,4 +169,4 @@ This is a Final Project for Bases de Datos 2, in the second semester of 2020:
 
 ## License
 
-[MIT](LICENSE)
+This repository has no license: the code belongs to the whole team and none was chosen.
